@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-iot-bg: #080b0a;
+  --color-iot-surface: #101512;
+  --color-iot-card: #151d18;
+  --color-iot-card-hover: #1a241e;
+  --color-iot-neon: #00ff88;
+  --color-iot-neon-dim: #00c978;
+  --color-iot-text: #ffffff;
+  --color-iot-muted: #8a9a90;
+  --color-iot-border: #24362b;
+  --color-iot-error: #ff4545;
+
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080b0a;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #080b0a;
+    overflow-x: hidden;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b100d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #24362b;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334d3d;
+  }
+}
+
+/* Subtle animated industrial coordinate grid background */
+.iot-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 136, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 136, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+.iot-grid-drift {
+  animation: gridDrift 40s linear infinite;
+  will-change: transform;
+}
+
+/* Live stream telemetry pulse */
+@keyframes livePulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.live-pulse-ring {
+  animation: livePulseRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Soft card glow on hover */
+.iot-card {
+  background: linear-gradient(180deg, rgba(21, 29, 24, 0.92) 0%, rgba(16, 21, 18, 0.92) 100%);
+  border: 1px solid #24362b;
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iot-card:hover {
+  border-color: rgba(0, 255, 136, 0.32);
+  box-shadow: 0 0 24px -10px rgba(0, 255, 136, 0.22);
+}
+
+.iot-card-featured {
+  background: linear-gradient(180deg, rgba(21, 31, 25, 0.96) 0%, rgba(16, 22, 18, 0.96) 100%);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  box-shadow: 0 0 32px -12px rgba(0, 255, 136, 0.22);
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iot-card-featured:hover {
+  border-color: rgba(0, 255, 136, 0.55);
+  box-shadow: 0 0 36px -8px rgba(0, 255, 136, 0.32);
+}
+
+/* Shimmer loading skeleton */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.iot-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 39, 32, 0.7) 25%,
+    rgba(42, 61, 49, 0.7) 50%,
+    rgba(28, 39, 32, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+/* Smooth fade-in for panel reveals */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.iot-fade-in {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gauge neon arc drop shadow */
+.gauge-arc-glow {
+  filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iot-grid-drift,
+  .live-pulse-ring,
+  .iot-skeleton,
+  .iot-fade-in {
+    animation: none !important;
+  }
+}
